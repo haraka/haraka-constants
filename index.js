@@ -11,7 +11,7 @@ export const DENYSOFT = 903
 export const DENYDISCONNECT = 904
 /** Immediately disconnect. */
 export const DISCONNECT = 905
-/** Accept; no further plugins on the hook run. */
+/** Accept; no further plugins on the hook run, except on `connect_init` and `disconnect`. */
 export const OK = 906
 /** On `unrecognized_command`, run the hook named in the message instead. */
 export const NEXT_HOOK = 907
