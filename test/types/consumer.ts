@@ -22,12 +22,14 @@ const sandbox = {}
 constants.import(sandbox)
 // @ts-expect-error import() takes an object
 constants.import('global')
-// @ts-expect-error translate() takes a number
-translate('DENY')
+const fromString: string = translate('902')
+// @ts-expect-error translate() takes a code, not an object
+translate({})
 // @ts-expect-error constants are read-only
 constants.OK = 1
 
 export type Unused = [
+  typeof fromString,
   typeof deny5xx,
   typeof alias,
   typeof ok,

@@ -60,6 +60,12 @@ describe('translate', () => {
   it('UNKNOWN', () => {
     assert.equal('UNKNOWN', constants.translate(800))
   })
+  it('accepts the code as a string', () => {
+    assert.equal(constants.translate('902'), 'DENY')
+  })
+  it('ignores inherited properties', () => {
+    assert.equal(constants.translate('constructor'), 'UNKNOWN')
+  })
 })
 
 describe('connection', () => {

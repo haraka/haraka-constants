@@ -50,7 +50,11 @@ const codes = {
   WRITE_EXCL,
 }
 
-const names = new Map(Object.entries(codes).map(([name, value]) => [value, name]))
+// an object, not a Map: callers may pass the code as a string, e.g. translate('902')
+const names = Object.assign(
+  Object.create(null),
+  Object.fromEntries(Object.entries(codes).map(([name, value]) => [value, name])),
+)
 
 /**
  * Copy the uppercase constants (`CONT` … `WRITE_EXCL`) onto `object`.
@@ -67,11 +71,11 @@ export { importTo as import }
 /**
  * The name of a constant, e.g. `translate(902)` is `'DENY'`.
  *
- * @param {number} value
+ * @param {number | string} value
  * @returns {string} The uppercase name, or `'UNKNOWN'`.
  */
 export function translate(value) {
-  return names.get(value) ?? 'UNKNOWN'
+  return names[value] ?? 'UNKNOWN'
 }
 
 /** Connection state machine identifiers, each also under a `STATE_` name. */
