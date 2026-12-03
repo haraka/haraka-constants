@@ -1,9 +1,9 @@
-const assert = require('node:assert/strict')
-const { describe, it } = require('node:test')
+import assert from 'node:assert/strict'
+import { describe, it } from 'node:test'
 
-const { constants: fs_const } = require('node:fs')
+import { constants as fs_const } from 'node:fs'
 
-const constants = require('../index')
+import * as constants from '../index.js'
 const write_excl_val =
   fs_const.O_CREAT | fs_const.O_TRUNC | fs_const.O_WRONLY | fs_const.O_EXCL
 

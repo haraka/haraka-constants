@@ -1,25 +1,29 @@
 {
   "author": "Haraka Team <haraka.mail@gmail.com>",
-  "name": "haraka-constants",
+  "name": "@haraka/constants",
   "license": "MIT",
   "description": "Haraka constants",
-  "version": "1.0.8",
+  "version": "2.0.0",
   "homepage": "http://haraka.github.io",
   "repository": {
     "type": "git",
     "url": "git@github.com:haraka/haraka-constants.git"
   },
-  "main": "index.js",
+  "main": "./index.js",
   "files": [
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "index.js",
+    "types"
   ],
   "engines": {
-    "node": ">= 18"
+    "node": ">=24"
   },
   "dependencies": {},
   "optionalDependencies": {},
   "devDependencies": {
-    "@haraka/eslint-config": "^3.0.0"
+    "@haraka/eslint-config": "^3.0.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   },
   "bugs": {
     "mail": "helpme@gmail.com",
@@ -27,18 +31,30 @@
   },
   "scripts": {
     "format": "npm run prettier:fix && npm run lint:fix",
-    "lint": "npx eslint *.js test",
-    "lint:fix": "npx eslint *.js test --fix",
+    "lint": "eslint *.js test",
+    "lint:fix": "eslint *.js test --fix",
     "prettier": "npx prettier . --check",
     "prettier:fix": "npx prettier . --write --log-level=warn",
-    "test": "node --test",
+    "test": "npm run test:types && node --test test/*.js",
     "versions": "npx npm-dep-mgr check",
     "versions:fix": "npx npm-dep-mgr update",
-    "test:coverage": "npx c8 --reporter=text --reporter=text-summary npm test"
+    "test:coverage": "npx c8 --reporter=text --reporter=text-summary npm test",
+    "types": "tsc -p tsconfig.json",
+    "prepack": "npm run types",
+    "test:types": "npm run types && tsc -p test/types"
   },
   "prettier": {
     "printWidth": 90,
     "singleQuote": true,
     "semi": false
+  },
+  "type": "module",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
   }
 }

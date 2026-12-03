@@ -2,7 +2,7 @@
 [![Coverage Status][cov-img]][cov-url]
 [![Code Climate][clim-img]][clim-url]
 
-# haraka-constants
+# @haraka/constants
 
 Haraka constants. Exports the following SMTP result constants used throughout Haraka:
 
@@ -36,6 +36,15 @@ Numeric identifiers for the connection state machine. Available under both bare 
     DISCONNECTING / STATE_DISCONNECTING: 99,
     DISCONNECTED / STATE_DISCONNECTED: 100
 
+# Usage
+
+```js
+import * as constants from '@haraka/constants'
+// or: import { DENY, OK, translate } from '@haraka/constants'
+```
+
+The package is ESM and requires Node 24+. CommonJS code can still `require('@haraka/constants')`.
+
 # Exported Functions
 
 ## import
@@ -43,7 +52,6 @@ Numeric identifiers for the connection state machine. Available under both bare 
 Populates an object with the uppercase constants.
 
 ```js
-const constants = require('haraka-constants')
 const myObj = {}
 constants.import(myObj)
 
@@ -55,8 +63,7 @@ constants.import(myObj)
 Converts a numeric constant to its string representation.
 
 ```js
-const constants = require('haraka-constants')
-// 'CONT' === constants.translate(900);
+constants.translate(900) // 'CONT'
 ```
 
 [ci-img]: https://github.com/haraka/haraka-constants/actions/workflows/ci.yml/badge.svg
